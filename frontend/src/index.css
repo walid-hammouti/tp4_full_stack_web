@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* Brand palette */
+:root {
+  --bg: #F5EFE6;
+  --surface: #FBF8F3;
+  --surface-alt: #E8DCC8;
+  --border: #D9CBB5;
+  --primary: #3E2F23;
+  --primary-hover: #2A1F16;
+  --accent: #B5653B;
+  --accent-hover: #9A5230;
+  --text: #2B211A;
+  --text-muted: #7A6A5B;
+  --success: #5F7A4A;
+  --warning: #C98A1B;
+  --error: #B3412F;
+  --sale: #A63A2B;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Warm neutrals — anchored on --bg / --surface / --border / --text */
+  --color-sand-50: #FDFAF5;
+  --color-sand-100: #FBF8F3;
+  --color-sand-200: #E8DCC8;
+  --color-sand-300: #D9CBB5;
+  --color-sand-400: #C4B294;
+  --color-sand-500: #A08B6D;
+  --color-sand-600: #7A6A5B;
+  --color-sand-700: #5C4B3A;
+  --color-sand-800: #3E2F23;
+  --color-sand-900: #2B211A;
+  --color-sand-950: #1E1611;
+
+  /* Terracotta accent — anchored on --accent / --accent-hover */
+  --color-accent-50: #FAF0E8;
+  --color-accent-100: #F5DFCE;
+  --color-accent-200: #EABFA3;
+  --color-accent-300: #DD9C74;
+  --color-accent-400: #CD7F4E;
+  --color-accent-500: #B5653B;
+  --color-accent-600: #9A5230;
+  --color-accent-700: #7A3E22;
+  --color-accent-800: #5F301B;
+  --color-accent-900: #472413;
+  --color-accent-950: #2E170C;
+
+  /* Deep cocoa brown — anchored on --primary / --primary-hover */
+  --color-cocoa-50: #F3EDE6;
+  --color-cocoa-100: #E6DCCC;
+  --color-cocoa-200: #C9B499;
+  --color-cocoa-300: #A88A68;
+  --color-cocoa-400: #7A5F44;
+  --color-cocoa-500: #5C4630;
+  --color-cocoa-600: #3E2F23;
+  --color-cocoa-700: #2A1F16;
+  --color-cocoa-800: #211812;
+  --color-cocoa-900: #1A120B;
+  --color-cocoa-950: #120C07;
+
+  /* Rusty clay — anchored on --sale */
+  --color-clay-50: #FAEEE9;
+  --color-clay-100: #F3D9D2;
+  --color-clay-200: #E5B3A6;
+  --color-clay-300: #D4846C;
+  --color-clay-400: #BE5A44;
+  --color-clay-500: #A63A2B;
+  --color-clay-600: #8C2F23;
+  --color-clay-700: #71261D;
+  --color-clay-800: #571D16;
+  --color-clay-900: #3F150F;
+  --color-clay-950: #2B0E0A;
+
+  /* Olive — anchored on --success */
+  --color-olive-50: #F2F4EC;
+  --color-olive-100: #E2E8D5;
+  --color-olive-200: #C4D2AC;
+  --color-olive-300: #A2B983;
+  --color-olive-400: #7E9A60;
+  --color-olive-500: #5F7A4A;
+  --color-olive-600: #4C633B;
+  --color-olive-700: #3D502F;
+  --color-olive-800: #2F3E24;
+  --color-olive-900: #222D1A;
+  --color-olive-950: #161F11;
+
+  /* Honey — anchored on --warning */
+  --color-honey-50: #FBF3E0;
+  --color-honey-100: #F6E5BC;
+  --color-honey-200: #EDD093;
+  --color-honey-300: #E2B95E;
+  --color-honey-400: #D6A437;
+  --color-honey-500: #C98A1B;
+  --color-honey-600: #A86F12;
+  --color-honey-700: #8A5A0F;
+  --color-honey-800: #6B450C;
+  --color-honey-900: #4E3209;
+  --color-honey-950: #332106;
+
+  /* Brick red — anchored on --error */
+  --color-brick-50: #FBEEE9;
+  --color-brick-100: #F5DAD2;
+  --color-brick-200: #EAB5A6;
+  --color-brick-300: #D98A74;
+  --color-brick-400: #C65A44;
+  --color-brick-500: #B3412F;
+  --color-brick-600: #9A3626;
+  --color-brick-700: #7E2C1F;
+  --color-brick-800: #612218;
+  --color-brick-900: #451811;
+  --color-brick-950: #2E100B;
+
+  /* Single-value tokens for direct use (e.g. bg-success) */
+  --color-cream: #F5EFE6;
+  --color-surface: #FBF8F3;
+  --color-surface-alt: #E8DCC8;
+  --color-primary: #3E2F23;
+  --color-primary-hover: #2A1F16;
+  --color-accent: #B5653B;
+  --color-accent-hover: #9A5230;
+  --color-success: #5F7A4A;
+  --color-warning: #C98A1B;
+  --color-error: #B3412F;
+  --color-sale: #A63A2B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen font-sans antialiased;
+  background-color: var(--bg);
+  color: var(--text);
+  background-image:
+    radial-gradient(60rem 30rem at 110% -10%, rgb(181 101 59 / 0.10), transparent 60%),
+    radial-gradient(50rem 26rem at -10% 0%, rgb(62 47 35 / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(181 101 59 / 0.28);
+}
+
+/* Slim, subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(122 106 91 / 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(101 81 59 / 0.65);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide scrollbars on horizontal pill rails while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes cart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45) rotate(-6deg); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes toast-bar {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+@keyframes check-draw {
+  0% { stroke-dashoffset: 48; opacity: 0; }
+  20% { opacity: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes ring-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-up { animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pop-in { animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-cart-pop { animation: cart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-toast-in { animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-modal-in { animation: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-overlay-in { animation: overlay-in 0.2s ease both; }
+.animate-check-draw { stroke-dasharray: 48; animation: check-draw 0.6s 0.15s ease both; }
+.animate-ring-pop { animation: ring-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.toast-progress { animation: toast-bar 4.2s linear forwards; }
+
+/* Staggered entrances for grids */
+.stagger > * { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.stagger > *:nth-child(5) { animation-delay: 0.2s; }
+.stagger > *:nth-child(6) { animation-delay: 0.25s; }
+.stagger > *:nth-child(7) { animation-delay: 0.3s; }
+.stagger > *:nth-child(8) { animation-delay: 0.35s; }
+.stagger > *:nth-child(n + 9) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

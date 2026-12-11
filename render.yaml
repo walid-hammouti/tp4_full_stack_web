@@ -1,0 +1,41 @@
+# Render Blueprint — full-stack TP4 app (backend API + frontend static site).
+# Apply/sync via render.com -> New -> Blueprint -> connect this repo.
+# Secret values (MONGODB_URI, JWT_SECRET) are prompted for in the
+# dashboard on first apply (sync: false) and are never stored in git.
+services:
+  - type: web
+    name: tp4-full-stack-web-backend
+    runtime: node
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: CORS_ORIGIN
+        value: http://localhost:5173,http://localhost:3000,https://tp4-full-stack-web-frontend.onrender.com
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  - type: static
+    name: tp4-full-stack-web-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://tp4-full-stack-web-backend.onrender.com/api
