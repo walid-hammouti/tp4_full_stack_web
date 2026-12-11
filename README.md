@@ -7,7 +7,7 @@
 | **Program** | SS/IA — First Semester 2026 |
 | **Module** | WAMD |
 | **Lab** | TD-TP4: Full-Stack Integration (proposed by Dr. S. SENHADJI) |
-| **Repository** | https://github.com/walid-hammouti/tp4-full-stack-web |
+| **Repository** | https://github.com/walid-hammouti/tp4_full_stack_web |
 | **Frontend (Vercel)** | https://tp4-full-stack-web.vercel.app |
 | **Backend (Render)** | https://tp4-full-stack-web-backend.onrender.com |
 
