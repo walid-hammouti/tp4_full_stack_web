@@ -27,6 +27,18 @@ React Frontend ──► Axios (Redux) ──► Express REST API ──► Mong
 - **Loading states** (skeleton screens) and **API error handling** (error banners with retry) are implemented on every data screen.
 - Browsing is open to guests, but **adding to cart requires an account**: a guest who clicks “Add to cart” is prompted to sign in, and the item is added automatically right after login. The cart page (`/cart`) is a protected route.
 
+### Demo admin account
+
+Use these credentials to sign in as the administrator (full product CRUD at `/manage-products`):
+
+| Field | Value |
+|---|---|
+| **Email** | `admin@gmail.com` |
+| **Password** | `adminadmin` |
+| **Role** | `admin` |
+
+> The `admin` role is assigned at registration when the email matches the server's `ADMIN_EMAIL` environment variable — set `ADMIN_EMAIL=admin@gmail.com` in `backend/.env` (and on Render) and register with this email if the account doesn't exist yet.
+
 ## 2. Technologies used
 
 | Tool / Technology | Purpose |
