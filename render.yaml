@@ -20,15 +20,15 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1h
       - key: CORS_ORIGIN
-        value: http://localhost:5173,http://localhost:3000,https://tp4-full-stack-web-frontend.onrender.com
+        value: http://localhost:5173,http://localhost:3000,https://tp4-full-stack-web.vercel.app,https://tp4-full-stack-web-frontend.onrender.com
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
         sync: false
 
-  - type: static
+  - type: web
     name: tp4-full-stack-web-frontend
-    runtime: static
+    env: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
